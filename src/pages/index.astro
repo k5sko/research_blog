@@ -12,7 +12,6 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
 <BaseLayout>
   <div class="home-container">
     <section class="home-hero">
-      <div class="home-eyebrow">Research Publication</div>
       <h1>{SITE.title}</h1>
       <p>{SITE.subtitle}</p>
     </section>
