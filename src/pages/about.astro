@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../site.config';
+---
+
+<BaseLayout title="About">
+  <div class="home-container">
+    <section class="home-hero">
+      <div class="home-eyebrow">About</div>
+      <h1>{SITE.title}</h1>
+      <p>{SITE.description}</p>
+    </section>
+
+    <div style="max-width: 680px; font-size: 1.07rem;">
+      <p>
+        This site is designed for clear, rigorous, and visually interactive scientific writing—inspired by
+        <a href="https://distill.pub" target="_blank" rel="noopener noreferrer">Distill</a> and
+        <a href="https://learningmechanics.pub" target="_blank" rel="noopener noreferrer">Learning Mechanics</a>.
+      </p>
+      <p>
+        Every article is authored in pure Markdown with support for LaTeX equations, BibTeX citations
+        with hover previews, margin sidenotes, theorem environments, and client-side interactive widgets,
+        compiled into fast static HTML and hosted directly on GitHub Pages.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

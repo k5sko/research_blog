@@ -1,0 +1,193 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import { SITE } from '../site.config';
+import { estimateReadingTime, formatDate, generatePostBibtex, withBase } from '../utils/url';
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+  headings: Heading[];
+}
+
+const { post, headings } = Astro.props;
+const { data } = post;
+const readingTime = estimateReadingTime(post.body || '');
+
+// Include h2 and h3 in Table of Contents
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+const canonicalUrl = new URL(withBase(`/posts/${post.id}/`), Astro.site || SITE.url).toString();
+const bibtex = generatePostBibtex({
+  slug: post.id,
+  title: data.title,
+  authors: data.authors,
+  date: data.date,
+  url: canonicalUrl,
+  venue: SITE.citationVenue || SITE.title,
+  citationKey: data.citationKey,
+});
+
+const plainCitation = `${data.authors.map((a) => a.name).join(', ')} (${data.date.getUTCFullYear()}). "${data.title}." ${SITE.citationVenue || SITE.title}.`;
+---
+
+<BaseLayout title={data.title} description={data.description}>
+  <article>
+    <header class="article-header">
+      <div class="article-header-inner">
+        {
+          data.tags.length > 0 && (
+            <div class="article-tags">
+              {data.tags.map((tag) => (
+                <span class="tag-pill">{tag}</span>
+              ))}
+            </div>
+          )
+        }
+        <h1 class="article-title">{data.title}</h1>
+        {(data.subtitle || data.description) && (
+          <p class="article-subtitle">{data.subtitle || data.description}</p>
+        )}
+      </div>
+    </header>
+
+    <section class="article-byline-band" aria-label="Article metadata">
+      <div class="article-byline">
+        <div>
+          <div class="byline-col-label">Authors</div>
+          <div class="byline-list">
+            {
+              data.authors.map((author) =>
+                author.url ? (
+                  <a
+                    class="byline-author-name"
+                    href={author.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {author.name}
+                  </a>
+                ) : (
+                  <span class="byline-author-name">{author.name}</span>
+                ),
+              )
+            }
+          </div>
+        </div>
+
+        <div>
+          <div class="byline-col-label">Affiliations</div>
+          <div class="byline-list">
+            {
+              data.authors.map((author) =>
+                author.affiliation ? (
+                  author.affiliationUrl ? (
+                    <a
+                      class="byline-affil"
+                      href={author.affiliationUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {author.affiliation}
+                    </a>
+                  ) : (
+                    <span class="byline-affil">{author.affiliation}</span>
+                  )
+                ) : (
+                  <span class="byline-affil">—</span>
+                ),
+              )
+            }
+          </div>
+        </div>
+
+        <div>
+          <div class="byline-col-label">Published</div>
+          <div class="byline-list">
+            <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
+            <span class="byline-affil">{readingTime} min read</span>
+            {
+              data.updated && (
+                <span class="byline-affil">Updated {formatDate(data.updated)}</span>
+              )
+            }
+            {
+              data.links && data.links.length > 0 && (
+                <div class="byline-links">
+                  {data.links.map((link) => (
+                    <a
+                      class="byline-link-chip"
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {link.label} ↗
+                    </a>
+                  ))}
+                </div>
+              )
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="article-shell">
+      {
+        tocHeadings.length > 0 && (
+          <>
+            <details class="toc-mobile">
+              <summary>Contents</summary>
+              <ul>
+                {tocHeadings.map((h) => (
+                  <li style={`padding-left: ${(h.depth - 2) * 0.9}rem`}>
+                    <a href={`#${h.slug}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+
+            <aside class="toc-desktop" aria-label="Table of contents">
+              <div class="toc-heading">Contents</div>
+              <ul class="toc-list">
+                {tocHeadings.map((h) => (
+                  <li class={`toc-item depth-${h.depth}`}>
+                    <a href={`#${h.slug}`} data-toc-link={h.slug}>
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          </>
+        )
+      }
+
+      <div class="distill-article" id="article-content">
+        <slot />
+      </div>
+    </div>
+
+    <section class="article-appendix" aria-label="Citation">
+      <div class="article-appendix-inner">
+        <h2>Reuse &amp; Citation</h2>
+        <p class="citation-text">{plainCitation}</p>
+        <div class="bibtex-box">
+          <pre id="post-bibtex"><code>{bibtex}</code></pre>
+          <button class="copy-btn" type="button" data-copy-target="post-bibtex">
+            Copy BibTeX
+          </button>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <script>
+    import '../scripts/article';
+  </script>
+</BaseLayout>

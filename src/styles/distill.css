@@ -1,0 +1,1291 @@
+/* ==========================================================================
+   Neural Mechanics — Distill / Learning Mechanics Editorial Stylesheet
+   ========================================================================== */
+
+:root {
+  /* Palette */
+  --bg: #ffffff;
+  --bg-subtle: #f8f9fb;
+  --bg-tint: #f2f5f8;
+  --surface: #ffffff;
+  --ink: #1a1c20;
+  --ink-secondary: #4a5160;
+  --ink-muted: #6c7585;
+  --border: #e4e7ec;
+  --border-strong: #cdd3dc;
+  --accent: #145374;
+  --accent-hover: #0d3b54;
+  --accent-soft: #eaf3f8;
+
+  /* Callout accents */
+  --note-accent: #1d5d8c;
+  --note-bg: #f3f8fc;
+  --tip-accent: #1d7a56;
+  --tip-bg: #f1faf5;
+  --warn-accent: #b45309;
+  --warn-bg: #fff9ef;
+  --caution-accent: #b91c1c;
+  --caution-bg: #fef4f4;
+
+  /* Typography */
+  --font-serif: 'Source Serif 4', 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Grid dimensions */
+  --body-width: 680px;
+  --toc-width: 210px;
+  --toc-gap: 48px;
+  --margin-width: 245px;
+  --margin-gap: 44px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  line-height: 1.72;
+  overflow-x: clip;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2.5px;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ==========================================================================
+   Top Navigation / Masthead
+   ========================================================================== */
+
+.site-header {
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.site-header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0.85rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 650;
+  font-size: 0.98rem;
+  letter-spacing: -0.015em;
+}
+
+.site-brand-mark {
+  width: 22px;
+  height: 22px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+}
+
+.site-nav a {
+  color: var(--ink-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current='page'] {
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   Home / Index Page
+   ========================================================================== */
+
+.home-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.5rem 5rem;
+}
+
+.home-hero {
+  padding: 4.5rem 0 3rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2.75rem;
+}
+
+.home-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--accent);
+  margin-bottom: 0.9rem;
+}
+
+.home-hero h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  margin: 0 0 1rem;
+  color: var(--ink);
+}
+
+.home-hero p {
+  font-size: 1.18rem;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+  max-width: 650px;
+  margin: 0;
+}
+
+.section-label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  margin: 0 0 1.5rem;
+}
+
+.post-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.post-card {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 1.75rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.15s ease;
+}
+
+.post-card:first-child {
+  padding-top: 0.5rem;
+}
+
+.post-card-meta {
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  color: var(--ink-muted);
+  padding-top: 0.28rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.post-card-body h2 {
+  font-family: var(--font-sans);
+  font-size: 1.48rem;
+  font-weight: 680;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.55rem;
+  color: var(--ink);
+  transition: color 0.15s ease;
+}
+
+.post-card:hover .post-card-body h2 {
+  color: var(--accent);
+}
+
+.post-card-desc {
+  margin: 0 0 0.9rem;
+  color: var(--ink-secondary);
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+
+.post-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.tag-pill {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+  background: var(--bg-tint);
+  color: var(--ink-secondary);
+  border: 1px solid var(--border);
+}
+
+/* ==========================================================================
+   Distill Article Header & Byline
+   ========================================================================== */
+
+.article-header {
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--bg-subtle) 0%, var(--bg) 100%);
+  padding: 4rem 1.5rem 2.75rem;
+}
+
+.article-header-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding-left: calc(var(--toc-width) + var(--toc-gap));
+}
+
+.article-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.1rem;
+}
+
+.article-title {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 720;
+  letter-spacing: -0.03em;
+  line-height: 1.13;
+  margin: 0 0 0.9rem;
+  color: var(--ink);
+  max-width: 820px;
+}
+
+.article-subtitle {
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  margin: 0;
+  max-width: 740px;
+}
+
+/* Distill-style structured byline strip */
+.article-byline-band {
+  border-bottom: 1px solid var(--border);
+  padding: 1.25rem 1.5rem;
+  background: var(--bg);
+}
+
+.article-byline {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding-left: calc(var(--toc-width) + var(--toc-gap));
+  display: grid;
+  grid-template-columns: minmax(200px, 1.8fr) minmax(180px, 1.5fr) minmax(150px, 1.2fr);
+  gap: 1.25rem 2rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+}
+
+.byline-col-label {
+  font-size: 0.7rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: 0.35rem;
+}
+
+.byline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.byline-author-name {
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.byline-author-name:hover {
+  color: var(--accent);
+}
+
+.byline-affil {
+  color: var(--ink-secondary);
+}
+
+.byline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+}
+
+.byline-link-chip {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.16rem 0.55rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  color: var(--ink-secondary);
+  text-decoration: none;
+  background: var(--bg-subtle);
+}
+
+.byline-link-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   Distill Core Grid Layout
+   ========================================================================== */
+
+.article-shell {
+  position: relative;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 2.75rem 1.5rem 4rem;
+  display: grid;
+  grid-template-columns: var(--toc-width) minmax(0, 1fr);
+  column-gap: var(--toc-gap);
+  align-items: start;
+}
+
+/* Mobile / narrow TOC */
+.toc-mobile {
+  display: none;
+  max-width: var(--body-width);
+  margin: 0 0 2rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+}
+
+.toc-mobile summary {
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.toc-mobile ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 1rem 0.85rem;
+}
+
+.toc-mobile li {
+  margin: 0.3rem 0;
+}
+
+.toc-mobile a {
+  text-decoration: none;
+  color: var(--ink-secondary);
+}
+
+/* Desktop sticky left TOC (sits in left grid rail below header/byline) */
+.toc-desktop {
+  grid-column: 1;
+  position: sticky;
+  top: 5.25rem;
+  align-self: start;
+  width: var(--toc-width);
+  max-height: calc(100vh - 6.5rem);
+  overflow-y: auto;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  padding-right: 0.75rem;
+}
+
+.toc-heading {
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--ink-muted);
+  margin: 0 0 0.7rem;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 1px solid var(--border);
+}
+
+.toc-item a {
+  display: block;
+  padding: 0.28rem 0 0.28rem 0.85rem;
+  color: var(--ink-muted);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  margin-left: -1px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.toc-item.depth-3 a {
+  padding-left: 1.5rem;
+  font-size: 0.76rem;
+}
+
+.toc-item a:hover {
+  color: var(--ink);
+}
+
+.toc-item a.active {
+  color: var(--accent);
+  font-weight: 600;
+  border-left-color: var(--accent);
+}
+
+/* The Distill-style multi-track article grid */
+.distill-article {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns:
+    [screen-start page-start body-outset-start body-start] minmax(0, var(--body-width))
+    [body-end] var(--margin-gap)
+    [margin-start] var(--margin-width)
+    [body-outset-end margin-end page-end screen-end];
+  position: relative;
+  min-width: 0;
+}
+
+/* Default children sit in the central reading column */
+.distill-article > * {
+  grid-column: body-start / body-end;
+  min-width: 0;
+}
+
+/* Distill layout width utilities */
+.distill-article > .l-body {
+  grid-column: body-start / body-end;
+}
+
+.distill-article > .l-body-outset {
+  grid-column: body-outset-start / body-outset-end;
+}
+
+.distill-article > .l-page {
+  grid-column: page-start / page-end;
+}
+
+.distill-article > .l-screen {
+  grid-column: screen-start / screen-end;
+}
+
+.distill-article > .l-gutter {
+  grid-column: margin-start / margin-end;
+}
+
+/* ==========================================================================
+   Prose Typography
+   ========================================================================== */
+
+.distill-article p {
+  margin: 0 0 1.25rem;
+  font-size: 1.07rem;
+  color: var(--ink);
+}
+
+.distill-article h2 {
+  font-family: var(--font-sans);
+  font-size: 1.55rem;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin: 2.75rem 0 1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+  scroll-margin-top: 5rem;
+}
+
+.distill-article h3 {
+  font-family: var(--font-sans);
+  font-size: 1.2rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.32;
+  margin: 2rem 0 0.75rem;
+  scroll-margin-top: 5rem;
+}
+
+.distill-article h4 {
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
+  font-weight: 650;
+  margin: 1.5rem 0 0.5rem;
+  scroll-margin-top: 5rem;
+}
+
+.distill-article ul,
+.distill-article ol {
+  margin: 0 0 1.3rem;
+  padding-left: 1.5rem;
+  font-size: 1.05rem;
+}
+
+.distill-article li {
+  margin-bottom: 0.4rem;
+}
+
+.distill-article blockquote {
+  margin: 1.5rem 0;
+  padding: 0.2rem 0 0.2rem 1.25rem;
+  border-left: 3px solid var(--border-strong);
+  color: var(--ink-secondary);
+  font-style: italic;
+}
+
+.distill-article hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2.5rem 0;
+}
+
+/* Inline code */
+.distill-article :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--bg-tint);
+  padding: 0.14rem 0.36rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  color: #1e293b;
+}
+
+/* Shiki code blocks */
+.code-block-wrapper {
+  position: relative;
+  margin: 1.5rem 0;
+}
+
+.distill-article pre.astro-code {
+  margin: 1.5rem 0;
+  padding: 1.15rem 1.25rem;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle) !important;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.62;
+  overflow-x: auto;
+}
+
+.code-block-wrapper pre.astro-code {
+  margin: 0;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 550;
+  padding: 0.25rem 0.58rem;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.copy-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #ffffff;
+}
+
+/* Tables */
+.distill-article table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.75rem 0;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+
+.distill-article th {
+  text-align: left;
+  font-weight: 650;
+  padding: 0.65rem 0.85rem;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+}
+
+.distill-article td {
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+/* ==========================================================================
+   KaTeX Math & Numbered Equations
+   ========================================================================== */
+
+.equation-block {
+  scroll-margin-top: 5.5rem;
+  margin: 1.35rem 0;
+}
+
+.katex-display {
+  margin: 1.35rem 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.3rem 0.2rem;
+}
+
+.equation-block .katex-display {
+  margin: 0 !important;
+}
+
+.katex {
+  font-size: 1.05em;
+}
+
+.eq-ref {
+  font-family: var(--font-sans);
+  font-size: 0.92em;
+  font-weight: 550;
+  text-decoration: none;
+  color: var(--accent);
+}
+
+.eq-ref:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Distill-Style Sidenotes & Margin Notes
+   ========================================================================== */
+
+.sidenote-wrapper {
+  display: inline;
+}
+
+.sidenote-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 650;
+  color: var(--accent);
+  vertical-align: super;
+  line-height: 1;
+  padding: 0 0.16rem;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 3px;
+  transition: background 0.15s ease;
+}
+
+.sidenote-number:hover {
+  background: var(--accent-soft);
+}
+
+.sidenote-toggle {
+  display: none;
+}
+
+/* Desktop right-margin floating sidenotes */
+.sidenote {
+  float: right;
+  clear: right;
+  width: var(--margin-width);
+  margin-right: calc(-1 * (var(--margin-width) + var(--margin-gap)));
+  margin-top: 0.18rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  line-height: 1.52;
+  color: var(--ink-secondary);
+  position: relative;
+  transition: color 0.15s ease;
+}
+
+.sidenote-wrapper:hover .sidenote {
+  color: var(--ink);
+}
+
+.sidenote-index {
+  font-weight: 700;
+  color: var(--accent);
+  margin-right: 0.15rem;
+}
+
+.sidenote .katex {
+  font-size: 0.96em;
+}
+
+/* Explicit :::margin blocks */
+.distill-article > aside.margin-note {
+  grid-column: margin-start / margin-end;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  line-height: 1.52;
+  color: var(--ink-secondary);
+  padding: 0.75rem 0.9rem;
+  border-left: 2px solid var(--border-strong);
+  background: var(--bg-subtle);
+  border-radius: 0 5px 5px 0;
+  margin: 0.5rem 0 1.25rem;
+}
+
+.distill-article > aside.margin-note p {
+  font-size: 0.82rem;
+  margin-bottom: 0.5rem;
+}
+
+.distill-article > aside.margin-note p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   BibTeX Citations + Distill Hover Cards
+   ========================================================================== */
+
+.distill-cite {
+  position: relative;
+  display: inline;
+  cursor: pointer;
+}
+
+.cite-brackets {
+  font-family: var(--font-sans);
+  font-size: 0.82em;
+  font-weight: 550;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.cite-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.cite-link:hover {
+  text-decoration: underline;
+}
+
+.cite-hover-card {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  width: min(360px, 85vw);
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.13);
+  z-index: 60;
+  font-family: var(--font-sans);
+  text-align: left;
+  line-height: 1.45;
+  pointer-events: auto;
+}
+
+/* Invisible hover bridge so moving mouse onto card doesn't dismiss it */
+.cite-hover-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 12px;
+}
+
+.distill-cite:hover .cite-hover-card,
+.distill-cite:focus-within .cite-hover-card,
+.distill-cite.open .cite-hover-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.cite-card-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.cite-card-item + .cite-card-item {
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+}
+
+.cite-card-title {
+  font-size: 0.84rem;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.cite-card-num {
+  color: var(--accent);
+  margin-right: 0.2rem;
+}
+
+.cite-card-authors {
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+}
+
+.cite-card-meta {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.cite-card-locator {
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.cite-card-link {
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-top: 0.15rem;
+  text-decoration: none;
+}
+
+.cite-card-link:hover {
+  text-decoration: underline;
+}
+
+/* Auto-generated References section */
+.distill-references {
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.distill-references h2 {
+  margin-top: 0;
+  border-bottom: none;
+  font-size: 1.32rem;
+}
+
+.distill-ref-list {
+  padding-left: 1.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.87rem;
+  line-height: 1.55;
+}
+
+.distill-ref-item {
+  margin-bottom: 0.85rem;
+  scroll-margin-top: 5.5rem;
+}
+
+.ref-title {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ref-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.ref-title a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.ref-meta {
+  color: var(--ink-secondary);
+  margin-top: 0.12rem;
+}
+
+.ref-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.05rem 0.42rem;
+  border-radius: 3px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  text-decoration: none;
+  margin-left: 0.25rem;
+}
+
+.ref-badge:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Math Environments (Theorem, Lemma, Definition, Proof) & Callouts
+   ========================================================================== */
+
+.math-env {
+  margin: 1.6rem 0;
+  padding: 1.05rem 1.25rem;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-subtle);
+  border-radius: 0 6px 6px 0;
+}
+
+.math-env-header {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.45rem;
+}
+
+.math-env p:last-of-type {
+  margin-bottom: 0;
+}
+
+.math-env-theorem,
+.math-env-lemma,
+.math-env-proposition,
+.math-env-corollary {
+  background: #f6f9fc;
+}
+
+.math-env-proof {
+  border-left-color: var(--border-strong);
+  background: transparent;
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+  position: relative;
+}
+
+.math-env-proof .math-env-header {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.qed-symbol {
+  display: block;
+  text-align: right;
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+  margin-top: 0.25rem;
+}
+
+/* Callout boxes */
+.callout {
+  margin: 1.5rem 0;
+  padding: 1rem 1.2rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--note-accent);
+  background: var(--note-bg);
+}
+
+.callout-title {
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--note-accent);
+  margin-bottom: 0.4rem;
+}
+
+.callout p:last-child {
+  margin-bottom: 0;
+}
+
+.callout-tip {
+  border-left-color: var(--tip-accent);
+  background: var(--tip-bg);
+}
+
+.callout-tip .callout-title {
+  color: var(--tip-accent);
+}
+
+.callout-warning {
+  border-left-color: var(--warn-accent);
+  background: var(--warn-bg);
+}
+
+.callout-warning .callout-title {
+  color: var(--warn-accent);
+}
+
+.callout-caution {
+  border-left-color: var(--caution-accent);
+  background: var(--caution-bg);
+}
+
+.callout-caution .callout-title {
+  color: var(--caution-accent);
+}
+
+/* ==========================================================================
+   Figures & Interactive Widgets
+   ========================================================================== */
+
+.distill-figure {
+  margin: 2.25rem 0;
+  padding: 0;
+}
+
+.distill-figure img {
+  display: block;
+  margin: 0 auto;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+}
+
+.distill-figure figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  margin-top: 0.75rem;
+}
+
+.fig-label {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.widget-mount {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.widget-loading {
+  padding: 2rem;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Article Appendix (Citation / BibTeX block) & Footer
+   ========================================================================== */
+
+.article-appendix {
+  border-top: 1px solid var(--border);
+  background: var(--bg-subtle);
+  padding: 3rem 1.5rem;
+}
+
+.article-appendix-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding-left: calc(var(--toc-width) + var(--toc-gap));
+  padding-right: calc(var(--margin-width) + var(--margin-gap));
+  font-family: var(--font-sans);
+}
+
+.article-appendix h2 {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--ink-muted);
+  margin: 0 0 0.75rem;
+}
+
+.citation-text {
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  margin: 0 0 1.2rem;
+}
+
+.bibtex-box {
+  position: relative;
+}
+
+.bibtex-box pre {
+  margin: 0;
+  padding: 1rem 1.15rem;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+  line-height: 1.55;
+  overflow-x: auto;
+  color: var(--ink);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.site-footer-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1299px) {
+  .article-header-inner,
+  .article-byline {
+    max-width: 980px;
+    padding-left: 0;
+  }
+
+  .article-appendix-inner {
+    max-width: 980px;
+    padding-left: 0;
+    padding-right: calc(var(--margin-width) + 36px);
+  }
+
+  .article-shell {
+    display: block;
+    max-width: 980px;
+  }
+
+  .toc-desktop {
+    display: none;
+  }
+
+  .toc-mobile {
+    display: block;
+  }
+
+  .distill-article {
+    grid-column: auto;
+    grid-template-columns:
+      [screen-start page-start body-outset-start body-start] minmax(0, var(--body-width))
+      [body-end] 36px
+      [margin-start] var(--margin-width)
+      [body-outset-end margin-end page-end screen-end];
+  }
+
+  .sidenote {
+    margin-right: calc(-1 * (var(--margin-width) + 36px));
+  }
+}
+
+@media (max-width: 1020px) {
+  .article-header-inner,
+  .article-byline,
+  .article-shell,
+  .article-appendix-inner {
+    max-width: var(--body-width);
+    padding-right: 0;
+  }
+
+  .toc-mobile {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .distill-article {
+    display: block;
+    max-width: var(--body-width);
+    margin: 0 auto;
+  }
+
+  .distill-article > .l-body-outset,
+  .distill-article > .l-page,
+  .distill-article > .l-screen {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Sidenotes become clean inline toggleable notes on mobile/tablet */
+  .sidenote {
+    display: none;
+    float: none;
+    width: 100%;
+    margin: 0.65rem 0 0.9rem;
+    padding: 0.75rem 0.95rem;
+    background: var(--bg-subtle);
+    border-left: 2.5px solid var(--accent);
+    border-radius: 0 5px 5px 0;
+  }
+
+  .sidenote-toggle:checked + .sidenote {
+    display: block;
+  }
+
+  .distill-article > aside.margin-note {
+    margin: 1.25rem 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .article-byline {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .post-card {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .home-hero {
+    padding: 3rem 0 2rem;
+  }
+}

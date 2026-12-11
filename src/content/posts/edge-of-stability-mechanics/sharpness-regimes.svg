@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" width="760" height="240" role="img" aria-label="Progressive sharpening followed by Edge of Stability diagram">
+  <rect width="760" height="240" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <!-- Phase shading -->
+  <rect x="72" y="28" width="235" height="162" fill="#eff6ff" opacity="0.65"/>
+  <rect x="307" y="28" width="415" height="162" fill="#fffbeb" opacity="0.65"/>
+
+  <!-- Axes -->
+  <line x1="72" y1="190" x2="722" y2="190" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="72" y1="28" x2="72" y2="190" stroke="#64748b" stroke-width="1.4"/>
+
+  <!-- Stability threshold 2/eta -->
+  <line x1="72" y1="88" x2="722" y2="88" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="6 5"/>
+  <text x="646" y="79" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#c2410c">Threshold 2/η</text>
+
+  <!-- Phase divider -->
+  <line x1="307" y1="28" x2="307" y2="190" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- Sharpness curve: progressive sharpening -> EoS hovering -->
+  <path d="M 78 176
+           C 145 168, 210 144, 275 104
+           C 292 94, 300 84, 314 78
+           C 326 73, 336 93, 350 92
+           C 365 91, 376 76, 392 80
+           C 408 84, 420 96, 438 89
+           C 456 82, 470 76, 488 85
+           C 506 94, 520 93, 538 83
+           C 556 75, 574 91, 596 87
+           C 618 83, 636 78, 658 88
+           C 678 96, 696 84, 716 86"
+        fill="none" stroke="#145374" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Labels -->
+  <text x="190" y="48" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1e3a5f">Phase I: Progressive Sharpening</text>
+  <text x="515" y="48" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#92400e">Phase II: Edge of Stability (Hovering near 2/η)</text>
+
+  <text x="397" y="218" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#475569">Training Iteration t</text>
+  <text x="26" y="112" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#475569" transform="rotate(-90 26 112)">Sharpness λ_max(∇²L)</text>
+</svg>

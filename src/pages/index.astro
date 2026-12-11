@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../site.config';
+import { estimateReadingTime, formatDate, withBase } from '../utils/url';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+---
+
+<BaseLayout>
+  <div class="home-container">
+    <section class="home-hero">
+      <div class="home-eyebrow">Research Publication</div>
+      <h1>{SITE.title}</h1>
+      <p>{SITE.subtitle}</p>
+    </section>
+
+    <section aria-label="Published articles">
+      <h2 class="section-label">Articles</h2>
+
+      <div class="post-list">
+        {
+          posts.map((post) => {
+            const readMins = estimateReadingTime(post.body || '');
+            return (
+              <a class="post-card" href={withBase(`/posts/${post.id}/`)}>
+                <div class="post-card-meta">
+                  <time datetime={post.data.date.toISOString()}>
+                    {formatDate(post.data.date)}
+                  </time>
+                  <span>{readMins} min read</span>
+                </div>
+                <div class="post-card-body">
+                  <h2>{post.data.title}</h2>
+                  <p class="post-card-desc">{post.data.description}</p>
+                  <div class="post-card-footer">
+                    <span>{post.data.authors.map((a) => a.name).join(', ')}</span>
+                    {post.data.tags.map((tag) => (
+                      <span class="tag-pill">{tag}</span>
+                    ))}
+                  </div>
+                </div>
+              </a>
+            );
+          })
+        }
+      </div>
+    </section>
+  </div>
+</BaseLayout>
