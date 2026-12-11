@@ -9,10 +9,10 @@ export interface SiteConfig {
 }
 
 export const SITE: SiteConfig = {
-  title: 'My Research Interests',
+  title: 'Arihant Kaul\'s Blog',
   author: 'Arihant Kaul',
   // Update this to your GitHub Pages URL or custom domain
   url: 'https://k5sko.github.io',
   githubRepo: 'https://github.com/k5sko/research_blog',
-  citationVenue: 'Arihant Kaul\'s Research Blog',
+  citationVenue: 'Arihant Kaul\'s Blog',
 };
